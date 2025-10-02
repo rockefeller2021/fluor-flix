@@ -1,0 +1,110 @@
+<aside class="h-full bg-black/30 p-6 flex flex-col">
+  <nav class="mb-6 pb-6 border-b border-white/10">
+    <a routerLink="/home"
+       routerLinkActive="text-electric-cyan font-bold"
+
+       class="w-full flex justify-between items-center text-left text-off-white hover:text-electric-cyan">
+      <h2 class="text-lg font-bold tracking-wider uppercase">
+        Inicio
+      </h2>
+    </a>
+  </nav>
+
+  <nav>
+    <button (click)="toggleGenres()" class="w-full flex justify-between items-center text-left">
+      <h2 class="text-lg font-bold text-yellow-400 tracking-wider uppercase">
+        Géneros
+      </h2>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="w-5 h-5 text-vibrant-fuchsia transition-transform duration-300"
+        [class.rotate-180]="isGenresOpen()">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+
+    @if (isGenresOpen()) {
+      @if (isLoading()) {
+        <div class="flex justify-center pt-8">
+          <app-spinner />
+        </div>
+      } @else {
+        <ul class="space-y-3 mt-4 pl-2">
+          @for (genre of genres(); track genre.id) {
+            <li>
+              <a [routerLink]="['/genre', genre.id]" routerLinkActive="text-electric-cyan font-bold"
+                 class="block text-off-white hover:text-electric-cyan transition-colors duration-200 hover:pl-2">
+                {{ genre.name }}
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </nav>
+
+  <nav class="mt-6">
+    <a routerLink="/actors" routerLinkActive="text-neon-green font-bold" class="w-full flex justify-between items-center text-left text-off-white hover:text-neon-green">
+      <h2 class="text-lg font-bold text-yellow-400 tracking-wider uppercase">
+        Actores
+      </h2>
+    </a>
+  </nav>
+  <nav class="mt-6">
+    <button (click)="toggleDashboard()" class="w-full flex justify-between items-center text-left">
+      <h2 class="text-lg font-bold text-yellow-400 tracking-wider uppercase">
+        Dashboard
+      </h2>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="w-5 h-5 text-vibrant-fuchsia transition-transform duration-300"
+        [class.rotate-180]="isGenresOpen()">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+    </button>
+    @if(isDashboardOpen()) {
+      <ul class="space-y-2 mt-2 pl-4 border-l-2 border-electric-cyan/30">
+        <li><a routerLink="/dashboard/popular" routerLinkActive="text-electric-cyan" class="block text-off-white hover:text-electric-cyan">Populares</a></li>
+        <li><a routerLink="/dashboard/metrics" routerLinkActive="text-electric-cyan" class="block text-off-white hover:text-electric-cyan">Métricas</a></li>
+      </ul>
+    }
+  </nav>
+  <nav class="mt-6">
+    <button (click)="toggleCine()" class="w-full flex justify-between items-center text-left">
+      <h2 class="text-lg font-bold text-yellow-400 tracking-wider uppercase">Cine</h2>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="w-5 h-5 text-vibrant-fuchsia transition-transform duration-300"
+        [class.rotate-180]="isGenresOpen()">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+      </svg>
+      </button>
+    @if(isCineOpen()) {
+      <ul class="space-y-2 mt-2 pl-4 border-l-2 border-yellow-400/30">
+        <li><a routerLink="/now-playing" routerLinkActive="text-yellow-400" class="block text-off-white hover:text-yellow-400">En Cartelera</a></li>
+        <li><a routerLink="/upcoming" routerLinkActive="text-yellow-400" class="block text-off-white hover:text-yellow-400">Próximamente</a></li>
+      </ul>
+    }
+  </nav>
+  <nav class="mt-6">
+    <a routerLink="/trending" routerLinkActive="text-vibrant-fuchsia font-bold" class="w-full ...">
+      <h2 class="text-lg font-bold text-yellow-400 tracking-wider uppercase">Tendencias</h2>
+    </a>
+  </nav>
+
+  <div class="mt-auto">
+    <p class="text-xs text-white/30 text-center">Fluor-Flix &copy; 2025</p>
+  </div>
+</aside>

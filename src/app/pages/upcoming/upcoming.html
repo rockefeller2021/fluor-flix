@@ -1,0 +1,16 @@
+<section>
+  <h1 class="text-3xl font-bold mb-6 border-l-4 border-yellow-400 pl-4">
+    Próximamente en Cines
+  </h1>
+  @if (isLoading()) {
+    <div class="flex items-center justify-center h-[50vh]">
+      <app-spinner />
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      @for (movie of movies(); track movie.id) {
+        <app-media-card [media]="$any(movie)" />
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,35 @@
+@if (isLoading()) {
+  <div class="flex justify-center items-center h-[70vh]">
+    <app-spinner />
+  </div>
+} @else if(actor(); as actorDetails) {
+  <div class="flex flex-col md:flex-row gap-8">
+    <div class="w-full md:w-1/3 text-center">
+      <div class="relative inline-block">
+        <img [src]="getProfileUrl(actorDetails.profile_path)" [alt]="actorDetails.name"
+            class="rounded-lg shadow-2xl shadow-vibrant-fuchsia/20 border-2 border-vibrant-fuchsia/50 w-full">
+      </div>
+      <h1 class="text-4xl font-bold mt-4">{{ actorDetails.name }}</h1>
+      <p class="text-off-white">{{ actorDetails.place_of_birth }}</p>
+      <p class="text-off-white">{{ actorDetails.birthday | date:'longDate' }}</p>
+    </div>
+
+    <div class="w-full md:w-2/3">
+      <div class="bg-white/5 backdrop-blur-lg p-6 rounded-lg border border-white/10">
+        <h2 class="text-2xl font-bold mb-2 text-neon-green">Biografía</h2>
+        <p class="text-off-white leading-relaxed max-h-60 overflow-y-auto">
+          {{ actorDetails.biography || 'No hay biografía disponible.' }}
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <h2 class="text-2xl font-bold mb-4 text-neon-green">Conocido por</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          @for (credit of credits(); track credit.id) {
+            <app-media-card [media]="$any(credit)" />
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

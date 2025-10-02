@@ -1,0 +1,17 @@
+@if (isLoading()) {
+  <div class="flex items-center justify-center h-[50vh]">
+    <app-spinner />
+  </div>
+} @else {
+  <section>
+    <h1 class="text-3xl font-bold mb-6 border-l-4 border-neon-green pl-4">
+      Películas Populares
+    </h1>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      @for (movie of popularMovies(); track movie.id) {
+        <app-media-card [media]="movie" />
+      }
+    </div>
+  </section>
+}

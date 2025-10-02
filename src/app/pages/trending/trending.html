@@ -1,0 +1,20 @@
+<section>
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-3xl font-bold border-l-4 border-vibrant-fuchsia pl-4">
+      Tendencias
+    </h1>
+    <div class="flex gap-2 p-1 bg-white/5 rounded-lg">
+      <button (click)="setTimeWindow('day')" [class.bg-vibrant-fuchsia]="timeWindow() === 'day'" class="px-4 py-1 rounded-md transition-colors">Hoy</button>
+      <button (click)="setTimeWindow('week')" [class.bg-vibrant-fuchsia]="timeWindow() === 'week'" class="px-4 py-1 rounded-md transition-colors">Esta Semana</button>
+    </div>
+  </div>
+
+  @if (isLoading()) { <div class="flex items-center justify-center h-[50vh]"><app-spinner /></div> }
+  @else {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      @for (item of results(); track item.id) {
+        <app-media-card [media]="$any(item)" />
+      }
+    </div>
+  }
+</section>

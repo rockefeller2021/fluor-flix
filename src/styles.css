@@ -1,0 +1,38 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+
+/* Estilos base para toda la aplicación */
+body {
+  background-color: #0a0a0a; /* Nuestro fondo negro profundo */
+  font-family: 'Poppins', sans-serif; /* ¡No te olvides de importar la fuente en index.html! */
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Scrollbar personalizado pa' que se vea bien pro */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #ff007f;
+  border-radius: 10px;
+  border: 2px solid #0a0a0a;
+}
+
+.ngx-charts .axis-label,
+.ngx-charts .tick-label text,
+.ngx-charts .legend-label,
+.ngx-charts .value-label {
+  fill: rgba(255, 255, 255, 0.7) !important; /* Usamos un color blanco sutil */
+}
+
+.ngx-charts .grid-panel path {
+  stroke: rgba(255, 255, 255, 0.1) !important; /* Hacemos las líneas de la cuadrícula más sutiles */
+}
+
+.ngx-charts .legend-label:hover {
+  color: #fff !important;
+}

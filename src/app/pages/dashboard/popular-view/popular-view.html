@@ -1,0 +1,49 @@
+<div [formGroup]="filterForm" class="flex flex-wrap gap-4 mb-8 p-4 bg-white/5 rounded-lg border border-white/10">
+  <div class="flex flex-col">
+    <label class="text-xs text-off-white mb-1">Tipo</label>
+    <select formControlName="mediaType" class="bg-deep-black border border-white/20 rounded px-3 py-2">
+      <option value="movie">Películas</option>
+      <option value="tv">Series</option>
+    </select>
+  </div>
+  <div class="flex flex-col">
+    <label class="text-xs text-off-white mb-1">Género</label>
+    <select formControlName="genre" class="bg-deep-black border border-white/20 rounded px-3 py-2">
+      <option value="">Todos</option>
+      @for (genre of genres(); track genre.id) {
+        <option [value]="genre.id">{{ genre.name }}</option>
+      }
+    </select>
+  </div>
+  <div class="flex flex-col">
+    <label class="text-xs text-off-white mb-1">Ordenar por</label>
+    <select formControlName="sortBy" class="bg-deep-black border border-white/20 rounded px-3 py-2">
+      <option value="popularity.desc">Más Populares</option>
+      <option value="revenue.desc">Más Taquilleras</option>
+      <option value="vote_average.desc">Mejor Calificadas</option>
+    </select>
+  </div>
+  <div class="flex flex-col">
+    <label class="text-xs text-off-white mb-1">Año</label>
+    <input
+      formControlName="year"
+      type="number"
+      placeholder="Ej: 2024"
+      class="bg-deep-black border border-white/20 rounded px-3 py-2 w-28"
+    >
+  </div>
+
+</div>
+
+
+@if(isLoading()) {
+  <div class="flex justify-center items-center h-64">
+    <app-spinner />
+  </div>
+} @else {
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+    @for(item of results(); track item.id) {
+      <app-media-card [media]="$any(item)" />
+    }
+  </div>
+}

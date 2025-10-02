@@ -1,0 +1,35 @@
+<section>
+  <h1 class="text-3xl font-bold mb-6 border-l-4 border-neon-green pl-4">
+    Buscar Actores
+  </h1>
+  <input
+    type="text"
+    [formControl]="searchControl"
+    placeholder="Escribe el nombre de un actor..."
+    class="w-full bg-black/30 border border-vibrant-fuchsia/50 rounded-full px-6 py-3 mb-8
+           focus:outline-none focus:ring-2 focus:ring-vibrant-fuchsia"
+  >
+
+  @if (isLoading()) {
+    <div class="flex items-center justify-center h-[30vh]">
+      <app-spinner />
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+      @for (actor of foundActors(); track actor.id) {
+        <a [routerLink]="['/actor', actor.id]" class="text-center group">
+          <div class="rounded-lg overflow-hidden border-2 border-transparent group-hover:border-electric-cyan transition-all duration-300 aspect-[2/3]">
+            <img [src]="getProfileUrl(actor.profile_path)" [alt]="actor.name" class="w-full h-full object-cover">
+          </div>
+          <p class="mt-2 font-bold truncate group-hover:text-electric-cyan">{{ actor.name }}</p>
+        </a>
+      } @empty {
+        @if (hasSearched()) {
+          <p class="col-span-full text-center text-off-white">No se encontraron actores con ese nombre.</p>
+        } @else {
+          <p class="col-span-full text-center text-off-white">Empieza a escribir para buscar un actor.</p>
+        }
+      }
+    </div>
+  }
+</section>

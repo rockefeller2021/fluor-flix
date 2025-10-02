@@ -1,0 +1,11 @@
+<div class="flex h-screen bg-deep-black">
+  <app-sidebar class="w-64 flex-shrink-0"></app-sidebar>
+
+  <main class="flex-1 overflow-y-auto">
+    <app-header class="sticky top-0 z-10"></app-header>
+
+    <div class="p-8">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,24 @@
+<section>
+  @if (query()) {
+    <h1 class="text-3xl font-bold mb-6 border-l-4 border-electric-cyan pl-4">
+      Resultados para: <span class="text-electric-cyan">{{ query() }}</span>
+    </h1>
+  }
+
+  @if (isLoading()) {
+    <div class="flex items-center justify-center h-[50vh]">
+      <app-spinner />
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      @for (item of results(); track item.id) {
+        <app-media-card [media]="$any(item)" />
+      } @empty {
+        <div class="col-span-full text-center py-16">
+          <p class="text-xl text-off-white">No se encontraron resultados para "{{ query() }}".</p>
+          <p class="text-white/50">Intenta con otra búsqueda.</p>
+        </div>
+      }
+    </div>
+  }
+</section>
